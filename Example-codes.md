@@ -188,7 +188,7 @@ universe = [(1,2), (1,3), (2,4), (2,5), (3,6), (3,7), (4,8)]
 best = { 'list': None, 'footprint': 99999 }
 for _ in range(100):
     shuffle(universe)
-    GraphSet.set_universe(universe, traversal=None)
+    GraphSet.set_universe(universe, traversal='as-is')  # without re-ordering the universe list
     trees = GraphSet.trees().larger(1);
     trees = trees.including((1,2)) | trees.including((2,4))
     footprint = len(trees.dumps())  # size of internal representation
