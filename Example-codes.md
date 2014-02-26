@@ -191,7 +191,7 @@ for _ in range(100):
     GraphSet.set_universe(universe, traversal=None)
     trees = GraphSet.trees().larger(1);
     trees = trees.including((1,2)) | trees.including((2,4))
-    footprint = len(trees.dumps())
+    footprint = len(trees.dumps())  # size of internal representation
     if footprint < best['footprint']:
         best = { 'list': universe, 'footprint': footprint }
 
