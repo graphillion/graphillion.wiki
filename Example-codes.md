@@ -1,4 +1,4 @@
-This page shows several example codes with Graphillion.
+This page shows several examples with Graphillion.
 
 * [Paths with congested roads](#paths-with-congested-roads "Paths with congested roads")
 * [Ekillion](#ekillion "Ekillion")
@@ -39,7 +39,7 @@ paths = GraphSet.paths(S, G).len(L)
 print '1.', len(paths.including(a))
 print '2.', len(paths.excluding(a).including(b))
 
-def E(paths):
+def expected_time(paths):
     t = 0.
     for p in paths:
         for e in p:
@@ -48,7 +48,7 @@ def E(paths):
             else       : t += 2
     return t / len(paths)
 
-print '3.', E(paths)
+print '3.', expected_time(paths)
 ```
 
 The least edge constraint is indispensable to allow test-takers to count the paths efficiently with the binomial coefficient, but Graphillion allows us to solve this problem without the constraint, as follows.
@@ -58,7 +58,7 @@ paths = GraphSet.paths(S, G)
 
 print "1.", len(paths.including(a))
 print "2.", len(paths.excluding(a).including(b))
-print "3.", E(paths)
+print "3.", expected_time(paths)
 ```
 
 Ekillion
