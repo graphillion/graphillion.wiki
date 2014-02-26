@@ -10,13 +10,13 @@ Paths with congested roads
 
 This problem is found in the entrance exam to Hokkaido University, 2014; the original version is [here](http://nyushi.yomiuri.co.jp/14/sokuho/hokkaido/zenki/sugaku_ri/mon4.html).
 
-Consider paths from S (21) to G (5) with eight edges (least edge paths).  Each edge requires two minutes to pass through, but edge 'a' (17,18) takes one minute and edge 'b' (10,15) is eight minutes.
+Consider paths from S (21) to G (5) with eight edges (i.e., least edge paths).  Each edge requires two minutes to pass through, but edge 'a' (17,18) takes one minute and edge 'b' (10,15) is eight minutes.
 
 ```
  1 --- 2 --- 3 --- 4 --- G
  |     |     |     |     |
  6 --- 7 --- 8 --- 9 -- 10
- |     |     |     |     ! b
+ |     |     |     |     : b
 11 -- 12 -- 13 -- 14 -- 15
  |     |     |     |     |
 16 -- 17 == 18 -- 19 -- 20
@@ -39,7 +39,7 @@ paths = GraphSet.paths(S, G).len(L)
 print '1.', len(paths.including(a))
 print '2.', len(paths.excluding(a).including(b))
 
-def expected_time(paths):
+def average_time(paths):
     t = 0.
     for p in paths:
         for e in p:
@@ -48,17 +48,17 @@ def expected_time(paths):
             else       : t += 2
     return t / len(paths)
 
-print '3.', expected_time(paths)
+print '3.', average_time(paths)
 ```
 
-The least edge constraint is indispensable to allow test-takers to count the paths efficiently with the binomial coefficient, but Graphillion allows us to solve this problem without the constraint, as follows.
+The least edge constraint is indispensable to allow test-takers to count the paths efficiently by manual with the binomial coefficient, but Graphillion allows us to solve this problem without the constraint, as follows.
 
 ```python
-paths = GraphSet.paths(S, G)
+paths = GraphSet.paths(S, G)  # without least edge constraint
 
 print "1.", len(paths.including(a))
 print "2.", len(paths.excluding(a).including(b))
-print "3.", expected_time(paths)
+print "3.", average_time(paths)
 ```
 
 Ekillion
@@ -149,7 +149,7 @@ GraphSet.set_universe(tl.grid(4, 4))
 degree_constraints = {}
 for v in range(1, 26):
     if v == 1 or v == 5 or v == 21 or v == 25:
-        degree_constraints[v] = 1
+        degree_constraints[v] = 1  # degree of vertex v is one
     else:
         degree_constraints[v] = range(0, 3, 2)  # zero or two
 
