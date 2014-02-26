@@ -8,7 +8,7 @@ This page shows several examples with Graphillion.
 Paths with congested roads
 --------------------------------------------------------------------------------
 
-This is originally a problem in the entrance exam to Hokkaido University, 2014; the original version is found [here](http://nyushi.yomiuri.co.jp/14/sokuho/hokkaido/zenki/sugaku_ri/mon4.html).
+This problem is found in the entrance exam to Hokkaido University, 2014; the original version is [here](http://nyushi.yomiuri.co.jp/14/sokuho/hokkaido/zenki/sugaku_ri/mon4.html).
 
 Consider paths from S (21) to G (5) with eight edges (least edge paths).  Each edge requires two minutes to pass through, but edge 'a' (17,18) takes one minute and edge 'b' (10,15) is eight minutes.
 
