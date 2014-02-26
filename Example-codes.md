@@ -3,7 +3,7 @@ This page shows several example codes with Graphillion.
 * [Paths with congested roads](#paths-with-congested-roads "Paths with congested roads")
 * [Ekillion](#ekillion "Ekillion")
 * [Collection of path sets](#collection-of-path-sets "Collection of path sets")
-* [Edge order of universe](#edge-order-of-universe "Edge order of universe")
+* [Impact of universe list](#impact-of-universe-list "Impact of universe list")
 
 Paths with congested roads
 --------------------------------------------------------------------------------
@@ -158,7 +158,7 @@ path_sets = GraphSet.graphs(vertex_groups=[(1, 5), (21, 25)],
                             no_loop=True)
 print len(path_sets)
 ```
-Edge order of universe
+Impact of universe list
 --------------------------------------------------------------------------------
 
 This problem examines an impact of the universe edge list on the memory/storage footprint.
