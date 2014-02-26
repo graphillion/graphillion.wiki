@@ -1,11 +1,28 @@
 This page shows several example codes with Graphillion.
 
-Entrance exam to Hokkaido University
+* [Paths with congested roads](#paths-with-congested-roads "Paths with congested roads")
+* [Ekillion](#ekillion "Ekillion")
+* [Collection of path sets](#collection-of-path-sets "Collection of path sets")
+* [Edge order of universe](#edge-order-of-universe "Edge order of universe")
+
+Paths with congested roads
 --------------------------------------------------------------------------------
 
-This is a problem in the entrance exam to Hokkaido University, 2014; the original version is found [here](http://nyushi.yomiuri.co.jp/14/sokuho/hokkaido/zenki/sugaku_ri/mon4.html).
+This is originally a problem in the entrance exam to Hokkaido University, 2014; the original version is found [here](http://nyushi.yomiuri.co.jp/14/sokuho/hokkaido/zenki/sugaku_ri/mon4.html).
 
-Consider paths from S to G with eight edges (least edge paths).  Each edge requires two minutes to pass through, but edge 'a' takes one minute and edge 'b' is eight minutes.
+Consider paths from S (21) to G (5) with eight edges (least edge paths).  Each edge requires two minutes to pass through, but edge 'a' (17,18) takes one minute and edge 'b' (10,15) is eight minutes.
+
+```
+ 1 --- 2 --- 3 --- 4 --- G
+ |     |     |     |     |
+ 6 --- 7 --- 8 --- 9 -- 10
+ |     |     |     |     ! b
+11 -- 12 -- 13 -- 14 -- 15
+ |     |     |     |     |
+16 -- 17 == 18 -- 19 -- 20
+ |     |  a  |     |     |
+ S -- 22 -- 23 -- 24 -- 25
+```
 
 1. How many paths are there that pass through edge 'a'?
 2. How many paths are there that pass through edge 'b' without 'a'?
@@ -17,31 +34,31 @@ import graphillion.tutorial as tl
 
 GraphSet.set_universe(tl.grid(4, 4))
 S, G, a, b, L = 21, 5, (17,18), (10,15), 8
-P = GraphSet.paths(S, G).len(L)
+paths = GraphSet.paths(S, G).len(L)
 
-print '1.', len(P.including(a))
-print '2.', len(P.excluding(a).including(b))
+print '1.', len(paths.including(a))
+print '2.', len(paths.excluding(a).including(b))
 
-def E(P):
-    L = 0.
-    for p in P:
+def E(paths):
+    t = 0.
+    for p in paths:
         for e in p:
-            if   e == a: L += 1
-            elif e == b: L += 8
-            else       : L += 2
-    return L / len(P)
+            if   e == a: t += 1
+            elif e == b: t += 8
+            else       : t += 2
+    return t / len(paths)
 
-print '3.', E(P)
+print '3.', E(paths)
 ```
 
 The least edge constraint is indispensable to allow test-takers to count the paths efficiently with the binomial coefficient, but Graphillion allows us to solve this problem without the constraint, as follows.
 
 ```python
-P = GraphSet.paths(S, G)
+paths = GraphSet.paths(S, G)
 
-print "1.", len(P.including(a))
-print "2.", len(P.excluding(a).including(b))
-print "3.", E(P)
+print "1.", len(paths.including(a))
+print "2.", len(paths.excluding(a).including(b))
+print "3.", E(paths)
 ```
 
 Ekillion
@@ -101,10 +118,46 @@ print '3.', paths.including('Yotsuya').choice()
 lunch_weights = {}
 lunch_stations = ['Shinjuku', 'Yotsuya']
 for e in universe:
+    e = (e[0], e[1])  # remove distance
     lunch_weights[e] = 0.5 * len([v for v in lunch_stations if v == e[0] or v == e[1]])
 print '4.', paths.max_iter(lunch_weights).next()
 ```
 
+Collection of path sets
+--------------------------------------------------------------------------------
+
+The low-level GraphSet constructor named `graphs()` can specify arbitrary complicated graph types.  With this constructor, find all sets of a path between 1 and 5 and another path between 21 and 25, as follows.
+
+```
+ 1     2     3     4     5
+ |                       |
+ 6 --- 7 --- 8     9 -- 10
+             |     |
+11 -- 12    13 -- 14    15
+ |     |                 
+16    17    18    19 -- 20
+ |     |           |     |
+21    22 -- 23 -- 24    25
+```
+
+```python
+from graphillion import GraphSet
+import graphillion.tutorial as tl
+
+GraphSet.set_universe(tl.grid(4, 4))
+
+degree_constraints = {}
+for v in range(1, 26):
+    if v == 1 or v == 5 or v == 21 or v == 25:
+        degree_constraints[v] = 1
+    else:
+        degree_constraints[v] = range(0, 3, 2)  # zero or two
+
+path_sets = GraphSet.graphs(vertex_groups=[(1, 5), (21, 25)],
+                            degree_constraints=degree_constraints,
+                            no_loop=True)
+print len(path_sets)
+```
 Edge order of universe
 --------------------------------------------------------------------------------
 
@@ -143,28 +196,4 @@ for _ in range(100):
         best = { 'list': universe, 'footprint': footprint }
 
 print best['list']
-```
-
-Collection of path sets
---------------------------------------------------------------------------------
-
-The low-level GraphSet constructor named `graphs()` can specify arbitrary complicated graph types.  With this constructor, find all sets of a path between 1 and 5 and another path between 21 and 25.
-
-```python
-from graphillion import GraphSet
-import graphillion.tutorial as tl
-
-GraphSet.set_universe(tl.grid(4, 4))
-
-degree_constraints = {}
-for v in range(1, 26):
-    if v == 1 or v == 5 or v == 21 or v == 25:
-        degree_constraints[v] = 1
-    else:
-        degree_constraints[v] = range(0, 3, 2)  # zero or two
-
-path_sets = GraphSet.graphs(vertex_groups=[(1, 5), (21, 25)],
-                            degree_constraints=degree_constraints,
-                            no_loop=True)
-print len(path_sets)
 ```
