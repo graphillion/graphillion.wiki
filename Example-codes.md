@@ -1,7 +1,7 @@
 This page shows several examples with Graphillion.
 
 * [Paths with congested roads](#paths-with-congested-roads "Paths with congested roads")
-* [Ekillion](#ekillion "Ekillion")
+* [Ekillion - weighted edges and vertices](#ekillion---weighted-edges-and-vertices "Ekillion - weighted edges and vertices")
 * [Collection of path sets](#collection-of-path-sets "Collection of path sets")
 * [Impact of universe list](#impact-of-universe-list "Impact of universe list")
 
@@ -61,7 +61,7 @@ print "2.", len(paths.excluding(a).including(b))
 print "3.", average_time(paths)
 ```
 
-Ekillion
+Ekillion - weighted edges and vertices
 --------------------------------------------------------------------------------
 
 We examine a key algorithm of [Ekillion](http://www.nysol.jp/en/home/apps/ekillion), which is a Web service enumerating all train paths between a given pair of stations.
