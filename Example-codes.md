@@ -1,11 +1,11 @@
 This page shows several examples with Graphillion.
 
-* [Paths with congested roads](#paths-with-congested-roads "Paths with congested roads")
+* [Congested roads - edge inclusion and exclusion](#congested-roads---edge-inclusion-and-exclusion "Congested roads - edge inclusion and exclusion")
 * [Ekillion - weighted edges and vertices](#ekillion---weighted-edges-and-vertices "Ekillion - weighted edges and vertices")
 * [Collection of path sets](#collection-of-path-sets "Collection of path sets")
 * [Impact of universe list](#impact-of-universe-list "Impact of universe list")
 
-Paths with congested roads
+Congested roads - edge inclusion and exclusion
 --------------------------------------------------------------------------------
 
 This problem is found in the entrance exam to Hokkaido University, 2014; the original version is [here](http://nyushi.yomiuri.co.jp/14/sokuho/hokkaido/zenki/sugaku_ri/mon4.html).
