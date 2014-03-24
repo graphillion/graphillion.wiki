@@ -847,4 +847,4 @@ $ pydoc -w graphillion.GraphSet
 [dont_count-thumbnail]: http://i.ytimg.com/vi/R3Hp9k876Kk/default.jpg
 [PyCon]: http://youtu.be/DjPyLSNxmqI "PyCon APAC 2013"
 [pycon-thumbnail]: http://i.ytimg.com/vi/DjPyLSNxmqI/3.jpg
-[チュートリアル]: #tutorial
+[チュートリアル]: #チュートリアル
