@@ -1,16 +1,16 @@
 Graphillion - 大規模グラフのための高速・軽量ライブラリ
 ================================================================================
 
-* [特徴](#features "特徴")
-* [概要](#overview "Overview")
-* [インストール](#installing "Installing")
-* [チュートリアル](#tutorial "Tutorial")
-* [グラフセットの作成](#creating-graphsets "Creating graphsets")
-* [グラフセットの操作](#manipulating-graphsets "Manipulating graphsets")
-* [NetworkX との連携](#working-with-networkx "Working with NetworkX")
-* [ライブラリ・リファレンス](#library-reference "Library reference")
-* [今後の予定](#future-work "Future work")
-* [参考資料](#references "References")
+* [特徴](#特徴 "特徴")
+* [概要](#概要 "概要")
+* [インストール](#インストール "インストール")
+* [チュートリアル](#チュートリアル "チュートリアル")
+* [グラフセットの作成](#グラフセットの作成 "グラフセットの作成")
+* [グラフセットの操作](#グラフセットの操作 "グラフセットの操作")
+* [NetworkXとの連携](#NetworkXとの連携 "NetworkXとの連携")
+* [ライブラリ・リファレンス](#ライブラリ・リファレンス "ライブラリ・リファレンス")
+* [今後の予定](#今後の予定 "今後の予定")
+* [参考資料](#参考資料 "参考資料")
 
 特徴
 --------------------------------------------------------------------------------
@@ -736,7 +736,7 @@ Graphillion は Python の持つ集合演算メソッドをサポートします
 - `gs.copy()`.
 
 
-NetworkX との連携
+NetworkXとの連携
 --------------------------------------------------------------------------------
 
 Graphillion は、[NetworkX] のような既存のグラフツールと
