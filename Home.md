@@ -120,15 +120,11 @@ FreeBSD をお使いの場合は、[FreeBSD Ports](http://www.freshports.org/mat
 ### Windows へのインストール（要 Anaconda）
 
 1. Anaconda のダウンロードとインストールをおこなう http://www.continuum.io/downloads
-2. %PATH% 変数に次のパスを追加する
+2. %PATH% 変数に次のパスを追加する (Anaconda のパスは環境に合わせてください)
 ```
-C:\Anaconda;
-C:\Anaconda\Scripts;
-C:\Anaconda\DLLs;
-C:\Anaconda\MinGW\bin;
-C:\Anaconda\MinGW\x86_64-w64-mingw32\lib
+set PATH=%PATH%;C:\Anaconda;C:\Anaconda\Scripts;C:\Anaconda\DLLs;C:\Anaconda\MinGW\bin;C:\Anaconda\MinGW\x86_64-w64-mingw32\lib
 ```
-3. ソースファイル（tar.gz または zip ファイル）を https://github.com/takemaru/graphillion からダウンロードする
+3. ソースファイル（tar.gz または zip ファイル）を https://github.com/takemaru/graphillion からダウンロードする (Pypi のソースファイルは使わないでください)
 4. IPython を実行する
 5. ソースコードのディレクトリ（setup.py があるディレクトリ）に移動する
 6. ```run setup.py build``` を実行してビルドする
