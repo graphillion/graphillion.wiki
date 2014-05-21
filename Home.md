@@ -77,19 +77,19 @@ Graphllion のパワーと実用性をぜひ体験して下さい。
 
 ### インストール要件
 
-桁数の大きな数値を扱うため、Graphillion には 64 ビット環境が必要です。
+桁数の大きな数値を効率的に扱うため、Graphillion には 64 ビット環境が必要です。
 
 #### Python
 
-Graphillion を使うには、Python バージョン 2.6 以上が必要です。
+Graphillion のビルドには、Python バージョン 2.6 以上が必要です (Python.h を使うため Python 開発環境もインストールしてください)。
 http://www.python.org/
 
-#### GCC (The Gnu Compiler Collection)
+#### GCC (The Gnu Compiler Collection) あるいは Clang
 
 Graphillion のビルドには、gcc バージョン 4.2 以上が必要です。
 http://gcc.gnu.org/
 
-Mac OS X で Graphillion を使うには、Apple が配布している Xcode のGCC をお使い下さい。
+Mac OS X で Graphillion を使うには、Apple が配布している Xcode の Clang をお使い下さい。
 でないと、メモリアロケーションエラーが発生する可能性があります。
 
 #### NetworkX および Matplotlib（任意）
@@ -104,6 +104,7 @@ $ sudo easy_install matplotlib
 ```
 
 Mac OS X で matplotlib のインストールに失敗する場合は、MacPorts を使用し、`sudo port install py-matplotlib` を実行して下さい。
+Ubuntu では APT を使用し、`sudo apt-get install python-matplotlib` を実行してください。
 
 ### クイック・インストール
 
