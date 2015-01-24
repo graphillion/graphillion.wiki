@@ -1,6 +1,9 @@
 Graphillion - 大規模グラフのための高速・軽量ライブラリ
 ================================================================================
 
+最新のドキュメントは[英語版](https://github.com/takemaru/graphillion#graphillion---fast-lightweight-library-for-a-huge-number-of-graphs)を参照ください．
+
+* [ニュース](#ニュース "ニュース")
 * [特徴](#特徴 "特徴")
 * [概要](#概要 "概要")
 * [インストール](#インストール "インストール")
@@ -11,6 +14,11 @@ Graphillion - 大規模グラフのための高速・軽量ライブラリ
 * [ライブラリ・リファレンス](#ライブラリリファレンス "ライブラリ・リファレンス")
 * [今後の予定](#今後の予定 "今後の予定")
 * [参考資料](#参考資料 "参考資料")
+
+ニュース
+--------------------------------------------------------------------------------
+
+[Graphillion の本](http://www.amazon.co.jp/dp/4627852614)が2015年4月に出版されます．
 
 特徴
 --------------------------------------------------------------------------------
@@ -60,10 +68,9 @@ Graphillion は MIT ライセンスの下で自由に使用することができ
 論文に Graphillion を使用される場合は、以下の論文を記載くださいますようお願いいたします。
 
 > Takeru Inoue, Hiroaki Iwashita, Jun Kawahara, and Shin-ichi Minato:
-  "Graphillion: Software Library Designed for Very Large Sets of Graphs in
-  Python," Hokkaido University, Division of Computer Science, TCS
-  Technical Reports, TCS-TR-A-13-65, June 2013.
-  ([pdf](http://www-alg.ist.hokudai.ac.jp/~thomas/TCSTR/tcstr_13_65/tcstr_13_65.pdf))
+  "Graphillion: Software Library Designed for Very Large Sets of
+  Labeled Graphs," International Journal on Software Tools for
+  Technology Transfer, Springer, October 2014. ([pdf](http://dx.doi.org/10.1007/s10009-014-0352-z))
 
 Graphillion は開発途上です。
 利用していただき、多くの人々に利益をもたらす改良は大歓迎です。
