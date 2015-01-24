@@ -12,6 +12,7 @@ Graphillion - 大規模グラフのための高速・軽量ライブラリ
 * [グラフセットの操作](#グラフセットの操作 "グラフセットの操作")
 * [NetworkXとの連携](#networkxとの連携 "NetworkXとの連携")
 * [ライブラリ・リファレンス](#ライブラリリファレンス "ライブラリ・リファレンス")
+* [サンプルコード](http://github.com/takemaru/graphillion/wiki/Example-codes)
 * [今後の予定](#今後の予定 "今後の予定")
 * [参考資料](#参考資料 "参考資料")
 
@@ -711,6 +712,11 @@ HTML で参照するには次のようにします。
 $ pydoc -w graphillion.GraphSet
 ```
 
+サンプルコード
+--------------------------------------------------------------------------------
+
+[こちら](http://github.com/takemaru/graphillion/wiki/Example-codes)を参照ください。
+
 今後の予定
 --------------------------------------------------------------------------------
 
@@ -729,21 +735,31 @@ $ pydoc -w graphillion.GraphSet
 参考資料
 --------------------------------------------------------------------------------
 
+- Takeru Inoue, Hiroaki Iwashita, Jun Kawahara, and Shin-ichi Minato:
+  "Graphillion: Software Library Designed for Very Large Sets of
+  Labeled Graphs," International Journal on Software Tools for
+  Technology Transfer, Springer, October 2014. ([pdf](http://dx.doi.org/10.1007/s10009-014-0352-z))
+- Takeru Inoue, Norihito Yasuda, Shunsuke Kawano, Yuji Takenobu,
+  Shin-ichi Minato, and Yasuhiro Hayashi, "Distribution Network
+  Verification for Secure Restoration by Enumerating All Critical
+  Failures," IEEE Transactions on Smart Grid, October 2014. ([pdf](http://dx.doi.org/10.1109/TSG.2014.2359114))
+- Jun Kawahara, Takeru Inoue, Hiroaki Iwashita and Shin-ichi Minato,
+  "Frontier-based Search for Enumerating All Constrained Subgraphs
+  with Compressed Representation," Hokkaido University, Division of
+  Computer Science, TCS Technical Reports, TCS-TR-A-14-76, September 2014. ([pdf](http://www-alg.ist.hokudai.ac.jp/~thomas/TCSTR/tcstr_14_76/tcstr_14_76.pdf))
+- Takeru Inoue, Keiji Takano, Takayuki Watanabe, Jun Kawahara, Ryo
+  Yoshinaka, Akihiro Kishimoto, Koji Tsuda, Shin-ichi Minato, and
+  Yasuhiro Hayashi, "Distribution Loss Minimization with Guaranteed
+  Error Bound," IEEE Transactions on Smart Grid, vol.5, issue.1,
+  pp.102-111, January 2014.
+  ([pdf](http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=6693788))
+- Hiroaki Iwashita and Shin-ichi Minato, "Efficient Top-Down ZDD
+  Construction Techniques Using Recursive Specifications," TCS
+  Technical Reports, TCS-TR-A-13-69, December 2013. ([pdf](http://www-alg.ist.hokudai.ac.jp/~thomas/TCSTR/tcstr_13_69/tcstr_13_69.pdf))
 - Takeru Inoue, "Graphillion: Python module for very large sets of graphs,"
   PyCon APAC, September 2013.
 
     [![][pycon-thumbnail]][PyCon]
-- Takeru Inoue, Hiroaki Iwashita, Jun Kawahara, and Shin-ichi Minato:
-  "Graphillion: Software Library Designed for Very Large Sets of Graphs in
-  Python," Hokkaido University, Division of Computer Science, TCS
-  Technical Reports, TCS-TR-A-13-65, June 2013.
-  ([pdf](http://www-alg.ist.hokudai.ac.jp/~thomas/TCSTR/tcstr_13_65/tcstr_13_65.pdf))
-- Takeru Inoue, Keiji Takano, Takayuki Watanabe, Jun Kawahara, Ryo
-  Yoshinaka, Akihiro Kishimoto, Koji Tsuda, Shin-ichi Minato, and
-  Yasuhiro Hayashi, "Distribution Loss Minimization with Guaranteed
-  Error Bound," IEEE Transactions on Smart Grid, to appear.
-  ([pdf](http://www-alg.ist.hokudai.ac.jp/~thomas/TCSTR/tcstr_12_59/tcstr_12_59.pdf),
-  draft version)
 - Ryo Yoshinaka, Toshiki Saitoh, Jun Kawahara, Koji Tsuruma, Hiroaki
   Iwashita, and Shin-ichi Minato, "Finding All Solutions and Instances
   of Numberlink and Slitherlink by ZDDs," Algorithms 2012, 5(2),
