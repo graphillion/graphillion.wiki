@@ -4,6 +4,7 @@ This page shows several examples with Graphillion.
 * [Ekillion - weighted edges and vertices](#ekillion---weighted-edges-and-vertices "Ekillion - weighted edges and vertices")
 * [Collection of path sets](#collection-of-path-sets "Collection of path sets")
 * [Impact of universe list](#impact-of-universe-list "Impact of universe list")
+* [Network reliability](#network-reliability "Network reliability")
 
 Congested roads - edge inclusion and exclusion
 --------------------------------------------------------------------------------
@@ -196,4 +197,32 @@ for _ in range(100):
         best = { 'list': universe, 'footprint': footprint }
 
 print best['list']
+```
+
+Network reliability
+--------------------------------------------------------------------------------
+
+Given a set of vertices and probabilities of link availability, we calculate the probability such that all the vertices in the set are connected.
+
+Assume the following graph, which has five vertices and six edges.  Each link is available with probability of 0.9.  
+
+```
+ 1 --- 2 --- 4
+ |     |     |
+ +---- 3 --- 5
+```
+
+Graphillion tells us that three vertices, 1, 3, and 4 are connected with probability of 0.967383, as follows.
+
+```python
+from graphillion import GraphSet
+
+GraphSet.set_universe([(1,2), (1,3), (2,3), (2,4), (3,5), (4,5)])
+
+# find all subgraphs that connect vertices 1, 3, and 4
+gs = GraphSet({}).including(GraphSet.connected_components([1,3,4]))
+
+# calculate the probability such that any of the subgraphs happens.
+probabilities = {(1,2): .9, (1,3): .9, (2,3): .9, (2,4): .9, (3,5): .9, (4,5): .9}
+print gs.probability(probabilities)
 ```
