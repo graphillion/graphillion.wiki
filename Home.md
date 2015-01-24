@@ -610,6 +610,7 @@ Graphillion は、グラフセット内のグラフを操作するためのさ�
 | `gs.issuperset(other)` | `other` のすべてのグラフが `self` に含まれているかどうかを評価する                |
 | `obj in gs`            | `obj`（グラフ、辺、頂点）が `self` に含まれていれば True、でなければ False を返す |
 | `len(gs)`, `gs.len()`  | `self` に含まれるグラフの数を返す                                                 |
+| `gs.probability(probabilities)` | 与えられた `probabilities` に対し，`self` の実現確率を返す                    |
 
 ### イテレータ
 
