@@ -204,7 +204,7 @@ Network reliability
 
 Given a set of vertices and probabilities of link availability, we calculate the probability such that all the vertices in the set are connected.
 
-Assume the following graph, which has five vertices and six edges.  Each link is available with probability of 0.9.  
+Consider the following graph, which has five vertices and six edges.  Each link would be available with probability of 0.9.  
 
 ```
  1 --- 2 --- 4
