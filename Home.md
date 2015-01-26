@@ -245,12 +245,12 @@ $ python
 >>> tl.draw(paths.choice())  # パスのひとつを表示する
 ```
 
-![A path from start to goal](http://github.com/takemaru/graphillion/blob/master/doc/fig2.png?raw=true)
+![A path from start to goal](https://github.com/takemaru/graphillion/blob/master/doc/fig2.png?raw=true)
 
 次に、Graphillion のフィルタリングおよび検索能力を示すために、条件を与えてパスを選んでみましょう。
 図のように、宝箱とその鍵が格子グラフ上にあると仮定しましょう。
 
-![Key and treasure box](http://github.com/takemaru/graphillion/blob/master/doc/fig3.png?raw=true)
+![Key and treasure box](https://github.com/takemaru/graphillion/blob/master/doc/fig3.png?raw=true)
 
 鍵を取ってから宝箱を通るすべてのパスを考えます。同じ場所を２度通ってはいけません。
 まず宝箱を通らずに鍵にたどりつくすべてのパスを検索し、それから宝箱を通ってゴールにたどり着くすべてのパスを検索します。
@@ -265,7 +265,7 @@ $ python
 >>> tl.draw(treasure_paths.choice())  # パスのひとつを表示する
 ```
 
-![A path on which the box is opened](http://github.com/takemaru/graphillion/blob/master/doc/fig4.png?raw=true)
+![A path on which the box is opened](https://github.com/takemaru/graphillion/blob/master/doc/fig4.png?raw=true)
 
 いま求めた（鍵と宝箱を通ってゴールにたどり着く）パスが、最初に求めた全パスのサブセットになっていることを確認しましょう。
 
@@ -289,7 +289,7 @@ Graphillion はグラフセットから一様乱数に従うサンプル（グ�
 >>> tl.hist(data)
 ```
 
-![Histogram of turn counts](http://github.com/takemaru/graphillion/blob/master/doc/fig5.png?raw=true)
+![Histogram of turn counts](https://github.com/takemaru/graphillion/blob/master/doc/fig5.png?raw=true)
 
 １つのパスがおおよそ30〜50回曲がることをヒストグラムは示しています。
 Graphillion なしでは、10^14 パスもの大規模な集合からこのような複雑な性質を調査することは容易ではありません。
@@ -318,7 +318,7 @@ Graphillion は格子グラフ以外のグラフにも使えますし、単純�
 >>> tl.draw(universe)
 ```
 
-![A power distribution network](http://github.com/takemaru/graphillion/blob/master/doc/fig6.png?raw=true)
+![A power distribution network](https://github.com/takemaru/graphillion/blob/master/doc/fig6.png?raw=true)
 
 電力フローは、各電力線のスイッチの設定によって決定されます。
 もしスイッチがオンであれば（グラフに辺があれば）、電力が送られます。
@@ -335,7 +335,7 @@ Graphillion は格子グラフ以外のグラフにも使えますし、単純�
 >>> tl.draw(forests.choice())
 ```
 
-![An unsafe power flow](http://github.com/takemaru/graphillion/blob/master/doc/fig7.png?raw=true)
+![An unsafe power flow](https://github.com/takemaru/graphillion/blob/master/doc/fig7.png?raw=true)
 
 １つの発電所から供給できる電力量には限りがあります。
 上の図で示した例にはとても大きなツリーが含まれており、左上の発電所はその供給量を超えてしまうでしょう。
@@ -353,7 +353,7 @@ Graphillion は格子グラフ以外のグラフにも使えますし、単純�
 >>> tl.draw(safe_forests.choice())
 ```
 
-![A safe power flow](http://github.com/takemaru/graphillion/blob/master/doc/fig8.png?raw=true)
+![A safe power flow](https://github.com/takemaru/graphillion/blob/master/doc/fig8.png?raw=true)
 
 安全なフローを求めることができたので、最適化のテクニックを利用して、スイッチの設定を現在のものから安全なものに切り替えてみましょう。
 現在の設定は次のように求めます。
@@ -363,7 +363,7 @@ Graphillion は格子グラフ以外のグラフにも使えますし、単純�
 >>> tl.draw(closed_switches)
 ```
 
-![Current unsafe configuration](http://github.com/takemaru/graphillion/blob/master/doc/fig9.png?raw=true)
+![Current unsafe configuration](https://github.com/takemaru/graphillion/blob/master/doc/fig9.png?raw=true)
 
 新しい設定は安全なフローを実現しなければいけませんが、それと同時にスイッチの操作（オンからオフ、またはオフからオン）も少なくしたいものです。
 そこで次の表のように、スイッチの現在および新しい状態に応じてスコア（辺の重み）をつけることにします。
@@ -393,7 +393,7 @@ Graphillion は格子グラフ以外のグラフにも使えますし、単純�
 ...
 ```
 
-![Similar but safe configuration](http://github.com/takemaru/graphillion/blob/master/doc/fig10.png?raw=true)
+![Similar but safe configuration](https://github.com/takemaru/graphillion/blob/master/doc/fig10.png?raw=true)
 
 最後に、安全な電力供給を妨げるような深刻な障害について考えておきましょう。
 そのためには最小のブロッキングセット、より一般的には極小ヒッティングセットを探す必要があります。
