@@ -222,7 +222,7 @@ $ python
 >>> tl.draw(universe)  # ユニバースをポップアップウィンドウで表示する
 ```
 
-![A grid graph](http://github.com/takemaru/graphillion/blob/master/doc/fig1.png?raw=true)
+![A grid graph](https://github.com/takemaru/graphillion/blob/master/doc/fig1.png?raw=true)
 
 対角頂点間を結ぶすべてのパスを見つけてみましょう。
 動画では、スーパーコンピュータで４時間かかる処理でしたよね。
