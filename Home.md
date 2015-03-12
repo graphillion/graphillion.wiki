@@ -736,6 +736,8 @@ $ pydoc -w graphillion.GraphSet
 参考資料
 --------------------------------------------------------------------------------
 
+- ERATO湊離散構造処理系プロジェクト 著, 湊真一 編, “超高速グラフ列挙アルゴリズム –<フカシギの数え方>が拓く，組合せ問題の新アプローチ−,” 森北出版, 2015年4月. ([amazon](http://www.amazon.co.jp/dp/4627852614))
+- 川原純, "graphillion – 莫大な数の部分グラフを扱う Python ライブラリ," Pythonセミナー, 2014年12月. ([pdf](http://www.logopt.com/download/graph.pdf), in Japanese)
 - Takeru Inoue, Hiroaki Iwashita, Jun Kawahara, and Shin-ichi Minato:
   "Graphillion: Software Library Designed for Very Large Sets of
   Labeled Graphs," International Journal on Software Tools for
@@ -748,6 +750,7 @@ $ pydoc -w graphillion.GraphSet
   "Frontier-based Search for Enumerating All Constrained Subgraphs
   with Compressed Representation," Hokkaido University, Division of
   Computer Science, TCS Technical Reports, TCS-TR-A-14-76, September 2014. ([pdf](http://www-alg.ist.hokudai.ac.jp/~thomas/TCSTR/tcstr_14_76/tcstr_14_76.pdf))
+- 井上武, "Graphillion updates," ERATO 湊離散構造処理プロジェクト セミナー, 2014年2月.  ([pdf](http://www-erato.ist.hokudai.ac.jp/docs/seminar/20140226-erato-pub.pdf))
 - Takeru Inoue, Keiji Takano, Takayuki Watanabe, Jun Kawahara, Ryo
   Yoshinaka, Akihiro Kishimoto, Koji Tsuda, Shin-ichi Minato, and
   Yasuhiro Hayashi, "Distribution Loss Minimization with Guaranteed
@@ -761,6 +764,7 @@ $ pydoc -w graphillion.GraphSet
   PyCon APAC, September 2013.
 
     [![][pycon-thumbnail]][PyCon]
+- 井上武, "[招待講演] Graphillion：巨大なグラフ集合を扱うソフトウェアライブラリ," 信学技報, vol. 113, no. 140, IN2013-43, pp. 43-47, 2013年7月.  ([pdf](https://sites.google.com/site/takeruinoue/home/publications/inoue13graphillion-ja.pdf?attredirects=0))
 - Ryo Yoshinaka, Toshiki Saitoh, Jun Kawahara, Koji Tsuruma, Hiroaki
   Iwashita, and Shin-ichi Minato, "Finding All Solutions and Instances
   of Numberlink and Slitherlink by ZDDs," Algorithms 2012, 5(2),
