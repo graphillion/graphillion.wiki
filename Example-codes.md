@@ -9,7 +9,7 @@ This page shows several examples with Graphillion.
 Congested roads - edge inclusion and exclusion
 --------------------------------------------------------------------------------
 
-This problem is found in the entrance exam to Hokkaido University, 2014; the original version is [here](https://www.yozemi.ac.jp/nyushi/sokuho/recent/hokkaido/zenki/sugaku_ri/images/mon.pdf) (4th question).
+This problem is found in the entrance exam to Hokkaido University, 2014; the original version is [here](http://kaisoku.kawai-juku.ac.jp/nyushi/honshi/14/ho1.html) (4th question).
 
 Consider paths from S (21) to G (5) with eight edges (i.e., least edge paths).  Each edge requires two minutes to pass through, but edge 'a' (17,18) takes one minute and edge 'b' (10,15) is eight minutes.
 
