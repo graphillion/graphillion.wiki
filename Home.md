@@ -129,7 +129,7 @@ FreeBSD をお使いの場合は、[FreeBSD Ports](http://www.freshports.org/mat
 
 ### Windows へのインストール（要 Anaconda）
 
-1. Anaconda のダウンロードとインストールをおこなう http://www.continuum.io/downloads
+1. Anaconda のダウンロードとインストールをおこなう (2.1.0 より後のバージョンは動作未確認なので，http://repo.continuum.io/archive/ にある Anaconda-2.1.0-Windows-x86_64.exe を利用してください)
 2. %PATH% 変数に次のパスを追加する (Anaconda のパスは環境に合わせてください)
 ```
 set PATH=%PATH%;C:\Anaconda;C:\Anaconda\Scripts;C:\Anaconda\DLLs;C:\Anaconda\MinGW\bin;C:\Anaconda\MinGW\x86_64-w64-mingw32\lib
