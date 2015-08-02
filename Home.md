@@ -1,4 +1,4 @@
-Graphillion - 大規模グラフのための高速・軽量ライブラリ
+Graphillion - 無数のグラフを効率的に扱うための高速・軽量ライブラリ
 ================================================================================
 
 最新のドキュメントは[英語版](https://github.com/takemaru/graphillion#graphillion---fast-lightweight-library-for-a-huge-number-of-graphs)を参照ください．
@@ -535,6 +535,7 @@ GraphSet([[(1, 2), (2, 3), (3, 6)], [(1, 2), (2, 5), (5, 6)], [(1, 4), (4, 5 ...
 
 たとえば `gs.paths(1, 6)` のような、オブジェクト・メソッドと呼ばれるメソッド群において、グラフはグラフセットの中からのみ選ばれます。
 詳しくはライブラリ・リファレンスを参照して下さい。
+graphs() メソッドの内部 C++ コードは [TdZdd](https://github.com/kunisura/TdZdd) としても配布されています。
 
 
 グラフセットの操作
@@ -772,6 +773,9 @@ $ pydoc -w graphillion.GraphSet
   pp.176-213, 2012.  ([doi](http://dx.doi.org/10.3390/a5020176))
 - [DNET - 給電ネットワーク評価ツール][DNET]
 - [Ekillion - ＪＲ路線全経路の列挙][Ekillion]
+- [GGCount](https://github.com/kunisura/GGCount)
+- [TdZdd](https://github.com/kunisura/TdZdd)
+- [Graphillion for Windows](https://github.com/junkawahara/graphillion_for_windows)
 
 [JST ERATO 湊離散構造処理系プロジェクト]: http://www-erato.ist.hokudai.ac.jp
 [DNET]: https://github.com/takemaru/dnet#dnet---distribution-network-evaluation-tool
