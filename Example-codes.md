@@ -232,7 +232,7 @@ print gs.probability(probabilities)
 Vertex list representation of path and cycle
 --------------------------------------------------------------------------------
 
-Graphillion represents a path or a cycle as a set of edges, such as `[(1, 2), (2, 3), (3, 4)]`, or as a NetworkX graph object.  However, you might like to represent a path or a cycle simply as a vertex list, such as `[1, 2, 3, 4]`.  A set of edges and NetworkX graph  object can be easily converted into a vertex list, as follows.
+Graphillion represents a path or a cycle as a set of edges, like `[(1, 2), (2, 3), (3, 4)]`, or as a NetworkX graph object.  However, you might like to simply use a vertex list, `[1, 2, 3, 4]`, to represent a path or a cycle.  A set of edges and NetworkX graph object can be easily converted into a simple vertex list, as follows.
 
 ```python
 import networkx as nx
