@@ -3,8 +3,9 @@ This page shows several examples with Graphillion.
 * [Congested roads - edge inclusion and exclusion](#congested-roads---edge-inclusion-and-exclusion "Congested roads - edge inclusion and exclusion")
 * [Ekillion - weighted edges and vertices](#ekillion---weighted-edges-and-vertices "Ekillion - weighted edges and vertices")
 * [Collection of path sets](#collection-of-path-sets "Collection of path sets")
-* [Impact of universe list](#impact-of-universe-list "Impact of universe list")
 * [Network reliability](#network-reliability "Network reliability")
+* [Impact of universe list](#impact-of-universe-list "Impact of universe list")
+* [Vertex list representation of path and cycle](#vertex-list-representation-of-path-and-cycle "Vertex list representation of path and cycle")
 
 Congested roads - edge inclusion and exclusion
 --------------------------------------------------------------------------------
@@ -159,6 +160,7 @@ path_sets = GraphSet.graphs(vertex_groups=[(1, 5), (21, 25)],
                             no_loop=True)
 print len(path_sets)
 ```
+
 Impact of universe list
 --------------------------------------------------------------------------------
 
@@ -225,4 +227,17 @@ gs = GraphSet({}).including(GraphSet.connected_components([1,3,4]))
 # calculate the probability such that any of the subgraphs happens.
 probabilities = {(1,2): .9, (1,3): .9, (2,3): .9, (2,4): .9, (3,5): .9, (4,5): .9}
 print gs.probability(probabilities)
+```
+
+Vertex list representation of path and cycle
+--------------------------------------------------------------------------------
+
+Graphillion represents a path or a cycle as a set of edges, such as `[(1, 2), (2, 3), (3, 4)]`, or as a NetworkX graph object.  However, you might like to represent a path or a cycle simply as a vertex list, such as `[1, 2, 3, 4]`.  A set of edges and NetworkX graph  object can be easily converted into a vertex list, as follows.
+
+```python
+import networkx as nx
+E = [(1, 2), (2, 3), (3, 4)]  # set of edges, representing path
+G = nx.Graph(E)  # NetworkX graph object
+
+print list(nx.dfs_preorder_nodes(G, 1))  # [1, 2, 3, 4]
 ```
