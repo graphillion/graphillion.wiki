@@ -19,6 +19,7 @@ Graphillion - 無数のグラフを効率的に扱うための高速・軽量ラ
 ニュース
 --------------------------------------------------------------------------------
 
+- 実験的に Python3 をサポートしました ([#13](https://github.com/takemaru/graphillion/issues/13))．
 - 2015年4月に，[Graphillion の本](http://www.amazon.co.jp/dp/4627852614)が出版されます．
 - 2015年1-2月に，奈良先端科学技術大学院大学の川原純先生による講義で Graphillion が使われました．
 
@@ -72,7 +73,7 @@ Graphillion は MIT ライセンスの下で自由に使用することができ
 > Takeru Inoue, Hiroaki Iwashita, Jun Kawahara, and Shin-ichi Minato:
   "Graphillion: Software Library Designed for Very Large Sets of
   Labeled Graphs," International Journal on Software Tools for
-  Technology Transfer, Springer, October 2014. ([pdf](http://dx.doi.org/10.1007/s10009-014-0352-z))
+  Technology Transfer, Springer, vol.18, issue 1, pp.57-66, February 2016. ([pdf](http://dx.doi.org/10.1007/s10009-014-0352-z))
 
 Graphillion は開発途上です。
 利用していただき、多くの人々に利益をもたらす改良は大歓迎です。
@@ -92,6 +93,8 @@ Graphllion のパワーと実用性をぜひ体験して下さい。
 
 Graphillion のビルドには、Python バージョン 2.6 以上が必要です (Python.h を使うため Python 開発環境もインストールしてください)。
 http://www.python.org/
+
+Python 3 も実験的にサポートされています ([#13](https://github.com/takemaru/graphillion/issues/13))．
 
 #### GCC (The Gnu Compiler Collection) あるいは Clang
 
@@ -600,6 +603,7 @@ Graphillion は、グラフセット内のグラフを操作するためのさ�
 | `~gs`             | `gs` に格納されていないグラフからなる、新しいグラフセットを返す         |
 | `gs.complement()` | `gs` に格納されているグラフの補グラフからなる、新しいグラフセットを返す |
 | `gs.blocking()`   | すべてのヒッティングセットからなる、新しいグラフセットを返す              |
+| `gs.hitting()`    | `gs.blocking()` と同じ                                  |
 
 ### 比較および評価のメソッド
 
@@ -743,7 +747,7 @@ $ pydoc -w graphillion.GraphSet
 - Takeru Inoue, Hiroaki Iwashita, Jun Kawahara, and Shin-ichi Minato:
   "Graphillion: Software Library Designed for Very Large Sets of
   Labeled Graphs," International Journal on Software Tools for
-  Technology Transfer, Springer, October 2014. ([pdf](http://dx.doi.org/10.1007/s10009-014-0352-z))
+  Technology Transfer, Springer, vol.18, issue 1, pp.57-66, February 2016. ([pdf](http://dx.doi.org/10.1007/s10009-014-0352-z))
 - Takeru Inoue, Norihito Yasuda, Shunsuke Kawano, Yuji Takenobu,
   Shin-ichi Minato, and Yasuhiro Hayashi, "Distribution Network
   Verification for Secure Restoration by Enumerating All Critical
