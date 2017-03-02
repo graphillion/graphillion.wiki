@@ -3,23 +3,28 @@ Graphillion - 無数のグラフを効率的に扱うための高速・軽量ラ
 
 最新のドキュメントは[英語版](https://github.com/takemaru/graphillion#graphillion---fast-lightweight-library-for-a-huge-number-of-graphs)を参照ください．
 
-* [ニュース](#ニュース "ニュース")
-* [特徴](#特徴 "特徴")
-* [概要](#概要 "概要")
-* [インストール](#インストール "インストール")
-* [チュートリアル](#チュートリアル "チュートリアル")
-* [グラフセットの作成](#グラフセットの作成 "グラフセットの作成")
-* [グラフセットの操作](#グラフセットの操作 "グラフセットの操作")
-* [NetworkXとの連携](#networkxとの連携 "NetworkXとの連携")
-* [ライブラリ・リファレンス](#ライブラリリファレンス "ライブラリ・リファレンス")
-* [サンプルコード](http://github.com/takemaru/graphillion/wiki/Example-codes)
-* [今後の予定](#今後の予定 "今後の予定")
-* [参考資料](#参考資料 "参考資料")
+- [ニュース](#ニュース "ニュース")
+- [特徴](#特徴 "特徴")
+- [概要](#概要 "概要")
+- [インストール](#インストール "インストール")
+- [チュートリアル](#チュートリアル "チュートリアル")
+- [グラフセットの作成](#グラフセットの作成 "グラフセットの作成")
+- [グラフセットの操作](#グラフセットの操作 "グラフセットの操作")
+- [並列計算](#並列計算 "並列計算")
+- [NetworkXとの連携](#networkxとの連携 "NetworkXとの連携")
+- [ライブラリ・リファレンス](#ライブラリリファレンス "ライブラリ・リファレンス")
+- [サンプルコード](http://github.com/takemaru/graphillion/wiki/Example-codes)
+- [今後の予定](#今後の予定 "今後の予定")
+- [参考資料](#参考資料 "参考資料")
 
 ニュース
 --------------------------------------------------------------------------------
 
-- 実験的に Python3 をサポートしました ([#13](https://github.com/takemaru/graphillion/issues/13))．
+- Graphillion 1.0 がとうとうリリースされました．
+  - Python 3 をサポートしました (Python 2 でも使えます)．
+  - [OpenMP] を用いた [並列計算] が可能になりました．
+  - より効率的な辺の順序づけが実装されました．
+  - 高度な集合演算 (join, meet, quotient など) が追加されました．
 - 2015年4月に，[Graphillion の本](http://www.amazon.co.jp/dp/4627852614)が出版されます．
 - 2015年1-2月に，奈良先端科学技術大学院大学の川原純先生による講義で Graphillion が使われました．
 
@@ -28,22 +33,23 @@ Graphillion - 無数のグラフを効率的に扱うための高速・軽量ラ
 
 Graphillion は、グラフセットもしくはグラフ集合に対する検索、最適化および列挙のための Python パッケージです。
 
-* 超大規模グラフを扱うための軽量なデータ構造
-* 大規模で複雑なグラフ集合に対する検索、最適化、列挙
-* 電力網の評価（[DNET]）、鉄道網分析（[Ekillion]）などでの使用実績
-* C/C++ により Python を拡張する効率的な実装
-* [NetworkX] のようなグラフツールとの連携
-* オープンソースの MIT ライセンス
-* 600 以上のテストをクリアした信頼性
-* Python によるメリット：高速なプロトタイピング、教えやすさ、マルチ・プラットフォーム
+- 超大規模グラフを扱うための軽量なデータ構造
+- 膨大な数のグラフに対する検索、最適化、列挙
+- 電力網の評価（[DNET]）、鉄道網分析（[Ekillion]）などでの使用実績 (詳しくは [参考資料])
+- C/C++ により Python を拡張する効率的な実装
+- [OpenMP] による [並列計算]
+- [NetworkX] のようなグラフツールとの連携
+- オープンソースの MIT ライセンス
+- 600 以上のテストをクリアした信頼性
+- Python によるメリット：高速なプロトタイピング、教えやすさ、マルチ・プラットフォーム
 
 Graphillion について興味を持たれた方は、以下の動画もご覧ください。
 
-* Graphillion はなぜ必要か？ [おねえさんといっしょ！ みんなで数えてみよう！]（100万再生を突破！）
+- Graphillion はなぜ必要か？ [おねえさんといっしょ！ みんなで数えてみよう！]（100万再生を突破！）
 
     [![][lets_count-thumbnail]][おねえさんといっしょ！ みんなで数えてみよう！]
 
-* Graphillion とは何か？ [Graphillion: 数え上げおねえさんを救え]
+- Graphillion とは何か？ [Graphillion: 数え上げおねえさんを救え]
 
     [![][dont_count-thumbnail]][Graphillion: 数え上げおねえさんを救え]
 
@@ -87,62 +93,44 @@ Graphllion のパワーと実用性をぜひ体験して下さい。
 
 ### インストール要件
 
-桁数の大きな数値を効率的に扱うため、Graphillion には 64 ビット環境が必要です。
+#### すべてのOSに共通する項目
 
-#### Python
-
-Graphillion のビルドには、Python バージョン 2.6 以上が必要です (Python.h を使うため Python 開発環境もインストールしてください)。
-http://www.python.org/
-
-Python 3 も実験的にサポートされています ([#13](https://github.com/takemaru/graphillion/issues/13))．
-
-#### GCC (The Gnu Compiler Collection) あるいは Clang
-
-Graphillion のビルドには、gcc バージョン 4.2 以上が必要です。
-http://gcc.gnu.org/
-
-Mac OS X で Graphillion を使うには、Apple が配布している Xcode の Clang をお使い下さい。
-でないと、メモリアロケーションエラーが発生する可能性があります。
-
-#### NetworkX および Matplotlib（任意）
-
-[NetworkX] および Matplotlib はグラフの作成および描画のための Python モジュールです。
-これらのパッケージは Graphillion には必要ありませんが、[チュートリアル]で使用します。
-次のコマンドでインストールできます。
-
+- 64ビットマシン
+  - 桁数の大きな数値を扱うために必要
+- [Python](http://www.python.org/) 2.7/3.4 以上
+- NetworkX and Matplotlib (任意)
+  - [NetworkX] および Matplotlib はグラフの作成および描画のための Python モジュールです。これらのパッケージは Graphillion には必要ありませんが、[チュートリアル]で使用します。次のコマンドでインストールできます。
 ```bash
-$ sudo easy_install networkx
-$ sudo easy_install matplotlib
+$ sudo pip install networkx
+$ sudo pip install matplotlib
 ```
 
-Mac OS X で matplotlib のインストールに失敗する場合は、MacPorts を使用し、`sudo port install py-matplotlib` を実行して下さい。
-Ubuntu では APT を使用し、`sudo apt-get install python-matplotlib` を実行してください。
+#### UNIX (Linux や macOS)
+
+- Python 開発環境 (`Python.h`)
+  - macOS では XCode に含まれています．Ubuntu では `apt-get install python-dev` でインストールできます．
+- GCC や Clang などの C++ コンパイラ
+  - Graphillion のビルドには、[gcc](http://gcc.gnu.org/) バージョン 4.2 以上が必要です。
+  - Mac OS X で Graphillion を使うには、Apple が配布している Xcode の Clang をお使い下さい。でないと、メモリアロケーションエラーが発生する可能性があります。
+
+#### Windows
+
+- [Visual C++ 2015 Redistributable Packages](https://www.microsoft.com/en-US/download/details.aspx?id=48145)
+  - Windows で Graphillion を実行するために必要です．
+
+桁数の大きな数値を効率的に扱うため、Graphillion には 64 ビット環境が必要です。
 
 ### クイック・インストール
 
 次のようにタイプするだけです。
 
 ```bash
-$ sudo easy_install graphillion
+$ sudo pip install graphillion
 ```
 
-お使いのＯＳおよび Python に最適なバージョンがインストールされます。
+お使いの OS および Python に最適なバージョンがインストールされます。
 
 FreeBSD をお使いの場合は、[FreeBSD Ports](http://www.freshports.org/math/py-graphillion/) によってもインストールが可能です。
-
-### Windows へのインストール（要 Anaconda）
-
-1. Anaconda のダウンロードとインストールをおこなう (2.1.0 より後のバージョンは動作未確認なので，http://repo.continuum.io/archive/ にある Anaconda-2.1.0-Windows-x86_64.exe を利用してください)
-2. %PATH% 変数に次のパスを追加する (Anaconda のパスは環境に合わせてください)
-```
-set PATH=%PATH%;C:\Anaconda;C:\Anaconda\Scripts;C:\Anaconda\DLLs;C:\Anaconda\MinGW\bin;C:\Anaconda\MinGW\x86_64-w64-mingw32\lib
-```
-3. ソースファイル（tar.gz または zip ファイル）を https://github.com/takemaru/graphillion からダウンロードする (Pypi のソースファイルは使わないでください)
-4. IPython を実行する
-5. ソースコードのディレクトリ（setup.py があるディレクトリ）に移動する
-6. ```run setup.py build``` を実行してビルドする
-7. （任意）  ```run setup.py test -q``` でテストを行う
-8. ```run setup.py install``` を実行してインストールする
 
 ### ソースコードからのインストール
 
@@ -179,6 +167,10 @@ $ python setup.py install --user
 
 もし標準的な site-packages ディレクトリ以外に Python をインストールした場合は、`PYTHONPATH` 変数を適切に設定する必要があります。
 詳しくは http://docs.python.org/inst/search-path.html を参照して下さい。
+
+#### Windows
+
+[Graphillion for Windows](https://github.com/junkawahara/graphillion_for_windows) をご覧ください．
 
 
 チュートリアル
@@ -301,7 +293,7 @@ Graphillion なしでは、10^14 パスもの大規模な集合からこのよ�
 
 ```python
 >>> for path in treasure_paths.min_iter():
-...     tl.how_many_turns(path)
+...     print(tl.how_many_turns(path))
 ...     break  # break しないと、複数のパスが昇順で取り出される
 ...
 5
@@ -317,8 +309,9 @@ Graphillion は格子グラフ以外のグラフにも使えますし、単純�
 電力は四隅の発電所から供給されます。
 
 ```python
->>> universe = tl.grid(8, 8, 0.37)  # 8x8 の格子から 37 % の辺が取り除かれる
+>>> universe = tl.grid(8, 8, 0.37)  # 8x8 の格子からランダムに 37 % の辺が取り除かれる
 >>> GraphSet.set_universe(universe)
+>>> generators = [1, 9, 73, 81]
 >>> tl.draw(universe)
 ```
 
@@ -329,10 +322,9 @@ Graphillion は格子グラフ以外のグラフにも使えますし、単純�
 スイッチがオフであれば（グラフに辺がなければ）電力は送られません。
 電力はすべての家庭に供給されなければなりませんが、ネットワークがショート（短絡）しないよう、ループを作ってはいけません。
 つまり電力フローは、発電所を根（起点）とするツリーの集合として森になります。
-そして、すべての森を次のように見つけることができます。
+そして、すべての森を次のように見つけることができます (上述のように，ネットワークは `tl.grid()` によってランダムに生成されるため，下記の数値 54060425088 は異なるかもしれません)。
 
 ```python
->>> generators = [1, 9, 73, 81]
 >>> forests = GraphSet.forests(roots=generators, is_spanning=True)  # forest にはすべての家庭をカバーし、かつループのない電力フローが格納される
 >>> len(forests)
 54060425088
@@ -560,7 +552,15 @@ Graphillion は、グラフセット内のグラフを操作するためのさ�
 | `gs.intersection(other(s))`, `gs & other`         | 自身(`gs`)と他のすべてとの共通部分となるグラフからなる、新しいグラフセットを返す                    |
 | `gs.difference(other(s))`, `gs - other`           | 自身(`gs`)に含まれるグラフのうち、他のグラフに含まれないグラフからなる、新しいグラフセットを返す    |
 | `gs.symmetric_difference(other(s))`, `gs ^ other` | 自身(`gs`)か、他(`other`)のどちらか一方に含まれるグラフからなる、新しいグラフセットを返す           |
+| `gs.quotient(other)`, `gs / other`                | 「商」を表す新しいグラフセットを返す                                                          |
+| `gs.remainder(other)`, `gs % other`               | 「剰余」を表す新しいグラフセットを返す                                                         |
 | `gs.update(other(s))`                             | 他のすべてのグラフを追加し、自身(`gs`)を更新する                                                    |
+| `gs.join(other)`                                  | 自身(`gs`)と他(`other`)の join を表す新しいグラフセットを返す                                    |
+| `gs.meet(other)`                                  | 自身(`gs`)と他(`other`)の meet を表す新しいグラフセットを返す                                    |
+| `gs.subgraphs(other)`                             | 他(`other`)グラフの部分グラフからなる新しいグラフセットを返す                                  |
+| `gs.supergraphs(other)`                           | 他(`other`)グラフのスーパーグラフからなる新しいグラフセットを返す                                |
+| `gs.non_subgraphs(other)`                         | 他(`other`)グラフの非部分グラフからなる新しいグラフセットを返す             |
+| `gs.non_supergraphs(other)`                       | 他(`other`)グラフの非スーパーグラフからなる新しいグラフセットを返す           |
 | `gs.including(obj)`                               | `obj`（グラフセット、グラフ、辺、頂点）のスーパーグラフからなる、新しいグラフセットを返す             |
 | `gs.excluding(obj)`                               | `obj`（グラフセット、グラフ、辺、頂点）を含まない、新しいグラフセットを返す                           |
 | `gs.included(obj)`                                | `obj`（グラフセット、グラフ、辺、頂点）に含まれるグラフの部分グラフからなる、新しいグラフセットを返す |
@@ -667,6 +667,26 @@ Graphillion は Python の持つ集合演算メソッドをサポートします
 - `gs.copy()`.
 
 
+並列計算
+--------------------------------------------------------------------------------
+
+Graphillion は，[OpenMP] (多くの環境で共有メモリ型並列計算を行うためのAPI) を用いて並列計算を実行します．利用したい CPU コア数を，環境変数 `OMP_NUM_THREADS` として設定してください．たとえば，4コアを利用するのであれば下記のようになります．
+
+```bash
+$ OMP_NUM_THREADS=4 python your_graphillion_script.py
+```
+
+現在 (v1.0) 並列化の対象となっているメソッドは下記になります．
+
+- `GraphSet.graphs(constraints)`
+- `GraphSet.connected_components(vertices)`
+- `GraphSet.cliques(k)`
+- `GraphSet.trees(root, is_spanning)`
+- `GraphSet.forests(roots, is_spanning)`
+- `GraphSet.cycles(is_hamilton)`
+- `GraphSet.paths(terminal1, terminal2, is_hamilton)`
+
+
 NetworkXとの連携
 --------------------------------------------------------------------------------
 
@@ -742,49 +762,153 @@ $ pydoc -w graphillion.GraphSet
 参考資料
 --------------------------------------------------------------------------------
 
-- ERATO湊離散構造処理系プロジェクト 著, 湊真一 編, “超高速グラフ列挙アルゴリズム –<フカシギの数え方>が拓く，組合せ問題の新アプローチ−,” 森北出版, 2015年4月. ([amazon](http://www.amazon.co.jp/dp/4627852614))
-- 川原純, "graphillion – 莫大な数の部分グラフを扱う Python ライブラリ," Pythonセミナー, 2014年12月. ([pdf](http://www.logopt.com/download/graph.pdf), in Japanese)
+### Graphillion (内部アルゴリズムを含む)
+
 - Takeru Inoue, Hiroaki Iwashita, Jun Kawahara, and Shin-ichi Minato:
   "Graphillion: Software Library Designed for Very Large Sets of
   Labeled Graphs," International Journal on Software Tools for
   Technology Transfer, Springer, vol.18, issue 1, pp.57-66, February 2016. ([pdf](http://dx.doi.org/10.1007/s10009-014-0352-z))
-- Takeru Inoue, Norihito Yasuda, Shunsuke Kawano, Yuji Takenobu,
-  Shin-ichi Minato, and Yasuhiro Hayashi, "Distribution Network
-  Verification for Secure Restoration by Enumerating All Critical
-  Failures," IEEE Transactions on Smart Grid, October 2014. ([pdf](http://dx.doi.org/10.1109/TSG.2014.2359114))
+- Yuma Inoue and Shin-ichi Minato, "Acceleration of ZDD Construction
+  for Subgraph Enumeration via Path-width Optimization,"
+  TCS Technical Reports, TCS-TR-A-16-80, October 2016.
+  ([pdf](http://www-alg.ist.hokudai.ac.jp/~thomas/TCSTR/tcstr_16_80/tcstr_16_80.pdf))
+- Hana Ito, Yuma Inoue, and Shin-ichi Minato, "Experiments and
+  Considerations on Variable Ordering in Top-Down Construction of
+  ZDDs," Forum on Information Technology, vol.14, no.1, pp.115-116,
+  September 2015.  ([pdf](http://ci.nii.ac.jp/naid/110009988569/en/), in Japanese)
+- ERATO湊離散構造処理系プロジェクト 著, 湊真一 編, “超高速グラフ列挙アルゴリズム –<フカシギの数え方>が拓く，組合せ問題の新アプローチ−,” 森北出版, 2015年4月. ([amazon](http://www.amazon.co.jp/dp/4627852614))
+- 川原純, "graphillion – 莫大な数の部分グラフを扱う Python ライブラリ," Pythonセミナー, 2014年12月. ([pdf](http://www.logopt.com/download/graph.pdf), in Japanese)
 - Jun Kawahara, Takeru Inoue, Hiroaki Iwashita and Shin-ichi Minato,
   "Frontier-based Search for Enumerating All Constrained Subgraphs
   with Compressed Representation," Hokkaido University, Division of
   Computer Science, TCS Technical Reports, TCS-TR-A-14-76, September 2014. ([pdf](http://www-alg.ist.hokudai.ac.jp/~thomas/TCSTR/tcstr_14_76/tcstr_14_76.pdf))
 - 井上武, "Graphillion updates," ERATO 湊離散構造処理プロジェクト セミナー, 2014年2月.  ([pdf](http://www-erato.ist.hokudai.ac.jp/docs/seminar/20140226-erato-pub.pdf))
-- Takeru Inoue, Keiji Takano, Takayuki Watanabe, Jun Kawahara, Ryo
-  Yoshinaka, Akihiro Kishimoto, Koji Tsuda, Shin-ichi Minato, and
-  Yasuhiro Hayashi, "Distribution Loss Minimization with Guaranteed
-  Error Bound," IEEE Transactions on Smart Grid, vol.5, issue.1,
-  pp.102-111, January 2014.
-  ([pdf](http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=6693788))
 - Hiroaki Iwashita and Shin-ichi Minato, "Efficient Top-Down ZDD
   Construction Techniques Using Recursive Specifications," TCS
   Technical Reports, TCS-TR-A-13-69, December 2013. ([pdf](http://www-alg.ist.hokudai.ac.jp/~thomas/TCSTR/tcstr_13_69/tcstr_13_69.pdf))
+- Takeru Inoue, Hiroaki Iwashita, Jun Kawahara, and Shin-ichi Minato,
+  "Graphillion: ZDD-based Software Library for Very Large Sets of
+  Graphs," Proc. of the 18th Workshop on Synthesis And System
+  Integration of Mixed Information Technologies (SASIMI), Poster
+  Presentation, October 2013.  ([html](http://www2.infonets.hiroshima-u.ac.jp/sasimi/program/R4_abst.html#R4-6))
 - Takeru Inoue, "Graphillion: Python module for very large sets of graphs,"
   PyCon APAC, September 2013.
 
     [![][pycon-thumbnail]][PyCon]
 - 井上武, "[招待講演] Graphillion：巨大なグラフ集合を扱うソフトウェアライブラリ," 信学技報, vol. 113, no. 140, IN2013-43, pp. 43-47, 2013年7月.  ([pdf](https://sites.google.com/site/takeruinoue/home/publications/inoue13graphillion-ja.pdf?attredirects=0))
+- Takahisa Toda, "Hypergraph Transversal Computation with Binary
+  Decision Diagrams," Proc. of 12th International Symposium on
+  Experimental Algorithms (SEA), pp.91-102, June 2013.
+  ([doi](http://dx.doi.org/10.1007/978-3-642-38527-8_10))
+
+- [Graphillion for Windows](https://github.com/junkawahara/graphillion_for_windows)
+- [TdZdd](https://github.com/kunisura/TdZdd)
+- [GGCount](https://github.com/kunisura/GGCount)
+
+### Graphillion や関連アルゴリズムの応用
+
+- [DNET - 給電ネットワーク評価ツール][DNET]
+- [Ekillion - ＪＲ路線全経路の列挙][Ekillion]
+
+
+- Daisuke Yoshino and Eiji Hato, "Fast Enumeration Method of Travel
+  Route of DRT Using Zero-suppressed Binary Decision Diagram," Journal
+  of Japan Society of Civil Engineers, vol.72, no.5, pp.1229-1239,
+  December 2016.
+  ([doi](http://doi.org/10.2208/jscejipm.72.I_1229))
+- Jun Kawahara, Toshiki Saitoh, Hirofumi Suzuki, and Ryo Yoshinaka,
+  "Solving the Longest Oneway-Ticket Problem and Enumerating Letter
+  Graphs by Augmenting the Two Representative Approaches with ZDDs,"
+  Proc. of the Computational Intelligence in Information Systems
+  Conference (CIIS), pp.294-305, November 2016.
+  ([doi](http://dx.doi.org/10.1007/978-3-319-48517-1_26))
+- Yuji Takenobu, Norihito Yasuda, Shunsuke Kawano, Yasuhiro Hayashi,
+  and Shin-ichi Minato, "Evaluation of Annual Energy Loss Reduction
+  Based on Reconfiguration Scheduling," IEEE Transactions on Smart
+  Grid, September 2016.
+  ([doi](https://doi.org/10.1109/TSG.2016.2604922))
+- Masashi Hashimoto, Tomihiro Utsumi, and Takeru Inoue, "[Invited
+  Talk] Availability Analyses for Photonic Network by Minimal Blocking
+  Set using ZDD based Graphillion," Technical Report of IEICE,
+  vol.116, no.205, PN2016-22, pp.45-51, September 2016.
+  ([html](http://www.ieice.org/ken/paper/20160902tbkK/), in Japanese)
+- Y. Takenobu, S. Kawano, Y. Hayashi, N. Yasuda and S. Minato,
+  "Maximizing hosting capacity of distributed generation by network
+  reconfiguration in distribution system," Proc. of Power Systems
+  Computation Conference (PSCC), pp.1-7, June 2016.
+  ([doi](https://doi.org/10.1109/PSCC.2016.7540965))
+- Subaru Fukuda and Naoshi Sakamoto, "A Failure Estimation System for
+  Networks Applying Graphillion," Technical Report of IEICE, vol.115,
+  no.483, NS2015-212, pp.255-260, March 2016.
+  ([html](http://www.ieice.org/ken/paper/20160304Nbgl/), in Japanese)
+- Arthur Choi, Nazgol Tavabi, and Adnan Darwiche, "Structured Features
+  in Naive Bayes Classification," AAAI, pp.3233-3240, February 2016.
+  ([pdf](https://pdfs.semanticscholar.org/28a4/f88271ff8e0d008230676ac3ab9dac265871.pdf))
+- Ikki Fujiwara, Satoshi Fujita, Koji Nakano, Takeru Inoue, and
+  Michihiro Koibuchi, "Let's Solve the Order/Degree Problem to Make
+  the Lowest-latency Interconnections," Technical Report of IEICE,
+  vol.115, no.174, CPSY2015-38, pp.223-228, August 2015.
+  ([html](http://www.ieice.org/ken/paper/20150806zbbG/), in Japanese)
+- Atsushi Takizawa, Yushi Miyata, and Naoki Katoh, "Enumeration of
+  Floor Plans Based on a Zero-Suppressed Binary Decision Diagram,"
+  International Journal of Architectural Computing, vol.13, no.1,
+  pp.25-44, March 2015.
+  ([pdf](https://www.researchgate.net/profile/Atsushi_Takizawa/publication/276885930_Enumeration_of_Floor_Plans_Based_on_a_Zero-Suppressed_Binary_Decision_Diagram/links/574a382308ae5c51e29e8cfe.pdf))
+- Hiroyuki Hanada, Shuhei Denzumi, Yuma Inoue, Hiroshi Aoki, Norihito
+  Yasuda, Shogo Takeuchi, and Shin-ichi Minato,
+  "Enumerating Eulerian Trails via Hamiltonian Path Enumeration,"
+  International Workshop on Algorithms and Computation (WALCOM),
+  pp.161-174, February 2015.
+  ([doi](http://dx.doi.org/10.1007/978-3-319-15612-5_15))
+- Takeru Inoue, Norihito Yasuda, Shunsuke Kawano, Yuji Takenobu,
+  Shin-ichi Minato, and Yasuhiro Hayashi, "Distribution Network
+  Verification for Secure Restoration by Enumerating All Critical
+  Failures," IEEE Transactions on Smart Grid, October 2014.
+  ([doi](http://dx.doi.org/10.1109/TSG.2014.2359114))
+- Takeru Inoue, Keiji Takano, Takayuki Watanabe, Jun Kawahara, Ryo
+  Yoshinaka, Akihiro Kishimoto, Koji Tsuda, Shin-ichi Minato, and
+  Yasuhiro Hayashi, "Distribution Loss Minimization with Guaranteed
+  Error Bound," IEEE Transactions on Smart Grid, vol.5, issue.1,
+  pp.102-111, January 2014.
+  ([doi](http://dx.doi.org/10.1109/TSG.2013.2288976))
 - Ryo Yoshinaka, Toshiki Saitoh, Jun Kawahara, Koji Tsuruma, Hiroaki
   Iwashita, and Shin-ichi Minato, "Finding All Solutions and Instances
   of Numberlink and Slitherlink by ZDDs," Algorithms 2012, 5(2),
   pp.176-213, 2012.  ([doi](http://dx.doi.org/10.3390/a5020176))
-- [DNET - 給電ネットワーク評価ツール][DNET]
-- [Ekillion - ＪＲ路線全経路の列挙][Ekillion]
-- [GGCount](https://github.com/kunisura/GGCount)
-- [TdZdd](https://github.com/kunisura/TdZdd)
-- [Graphillion for Windows](https://github.com/junkawahara/graphillion_for_windows)
+
+### Graphillion を引用している文献 
+
+- Michihiro Koibuchi, Ikki Fujiwara, Fabien Chaix, and Henri Casanova,
+  "Towards Ideal Hop Counts in Interconnection Networks with Arbitrary
+  Size," Proc. of 4th International Symposium on Computing and
+  Networking (CANDAR), pp.188-194, November 2016.
+  ([doi](https://doi.org/10.1109/CANDAR.2016.0042))
+- Shin-ichi Minato, "Power of Enumeration -- BDD/ZDD-Based Techniques
+  for Discrete Structure Manipulation," IEEE 46th International
+  Symposium on Multiple-Valued Logic (ISMVL),
+  pp.143-143, July 2016. ([doi](http://doi.org/10.1109/ISMVL.2016.49))
+- Masahiro Kawahara, Takehide Soh, Mutsunori Banbara, and Naoyuki
+  Tamura, "Constraint Models for SAT-based Subgraph Search," Proc. of
+  the 30th Annual Conference of the Japanese Society for Artificial
+  Intelligence, 1D4-OS-02a-4, June 2016.
+  ([pdf](https://kaigi.org/jsai/webprogram/2016/pdf/171.pdf), in Japanese)
+- Shin-ichi Minato, "Counting by ZDD," Encyclopedia of Algorithms,
+  Springer, pp.454-458, April 2016.
+  ([doi](http://dx.doi.org/10.1007/978-1-4939-2864-4_734))
+- Yasuhiro Takei, Masanori Hariyama, and Michitaka Kameyama,
+  "Evaluation of an FPGA-Based Shortest-Path-Search Accelerator,"
+  Proc. of the International Conference on Parallel and Distributed
+  Processing Techniques and Applications (PDPTA),
+  pp.613-617, 2015. ([pdf](http://www.ecei.tohoku.ac.jp/hariyama-lab/papers/old/C20150729_PDPTA_FPGA-BasedShortest-Path-Search.pdf))
+- Tsutomu Sasao and Jon T. Butler, "Applications of Zero-Suppressed
+  Decision Diagrams," Morgan & Claypool Publishers, November 2014.
+  ([doi](http://doi.org/10.2200/S00612ED1V01Y201411DCS045))
 
 [JST ERATO 湊離散構造処理系プロジェクト]: http://www-erato.ist.hokudai.ac.jp
 [DNET]: https://github.com/takemaru/dnet#dnet---distribution-network-evaluation-tool
 [Ekillion]: http://www.nysol.jp/apps/ekillion
 [NetworkX]: http://networkx.github.io/
+[OpenMP]: http://openmp.org/
 [おねえさんといっしょ！ みんなで数えてみよう！]: http://youtu.be/Q4gTV4r0zRs "おねえさんといっしょ みんなで数えてみよう"
 [Time with class! Let's count!]: http://youtu.be/Q4gTV4r0zRs "Time with class! Let's count!"
 [lets_count-thumbnail]: http://i.ytimg.com/vi/Q4gTV4r0zRs/default.jpg
@@ -794,3 +918,8 @@ $ pydoc -w graphillion.GraphSet
 [PyCon]: http://youtu.be/DjPyLSNxmqI "PyCon APAC 2013"
 [pycon-thumbnail]: http://i.ytimg.com/vi/DjPyLSNxmqI/3.jpg
 [チュートリアル]: #チュートリアル
+[並列計算]: #並列計算
+[参考資料 ]: #参考資料
+[GGCount]: https://github.com/kunisura/GGCount
+[TdZdd]: https://github.com/kunisura/TdZdd
+[Graphillion の本]: http://www.amazon.co.jp/dp/4627852614
