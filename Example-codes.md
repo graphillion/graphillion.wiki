@@ -38,8 +38,8 @@ GraphSet.set_universe(tl.grid(4, 4))
 S, G, a, b, L = 21, 5, (17,18), (10,15), 8
 paths = GraphSet.paths(S, G).len(L)
 
-print '1.', len(paths.including(a))
-print '2.', len(paths.excluding(a).including(b))
+print('1.', len(paths.including(a)))
+print('2.', len(paths.excluding(a).including(b)))
 
 def average_time(paths):
     t = 0.
@@ -50,7 +50,7 @@ def average_time(paths):
             else       : t += 2
     return t / len(paths)
 
-print '3.', average_time(paths)
+print('3.', average_time(paths))
 ```
 
 The least edge constraint is indispensable to allow test-takers to count the paths efficiently by manual with the binomial coefficient, but Graphillion allows us to solve this problem without the constraint, as follows.
@@ -58,9 +58,9 @@ The least edge constraint is indispensable to allow test-takers to count the pat
 ```python
 paths = GraphSet.paths(S, G)  # without least edge constraint
 
-print "1.", len(paths.including(a))
-print "2.", len(paths.excluding(a).including(b))
-print "3.", average_time(paths)
+print("1.", len(paths.including(a)))
+print("2.", len(paths.excluding(a).including(b)))
+print("3.", average_time(paths))
 ```
 
 Ekillion - weighted edges and vertices
@@ -99,9 +99,9 @@ universe = [('Tokyo'    , 'Shinagawa',  6.8),
 GraphSet.set_universe(universe)
 
 paths = GraphSet.paths('Tokyo', 'Shinagawa')
-print '1.', len(paths)
-print '2.', paths.max_iter().next()
-print '3.', paths.including('Yotsuya').choice()
+print('1.', len(paths))
+print('2.', paths.max_iter().next())
+print('3.', paths.including('Yotsuya').choice())
 
 # Since weights have to be set on vertices, not edges like the above,
 # for indicating lunch stations, we give weights on edges of lunch 
@@ -122,7 +122,7 @@ lunch_stations = ['Shinjuku', 'Yotsuya']
 for e in universe:
     e = (e[0], e[1])  # remove distance
     lunch_weights[e] = 0.5 * len([v for v in lunch_stations if v == e[0] or v == e[1]])
-print '4.', paths.max_iter(lunch_weights).next()
+print('4.', paths.max_iter(lunch_weights).next())
 ```
 
 Collection of path sets
@@ -158,7 +158,7 @@ for v in range(1, 26):
 path_sets = GraphSet.graphs(vertex_groups=[(1, 5), (21, 25)],
                             degree_constraints=degree_constraints,
                             no_loop=True)
-print len(path_sets)
+print(len(path_sets))
 ```
 
 Impact of universe list
@@ -198,7 +198,7 @@ for _ in range(100):
     if footprint < best['footprint']:
         best = { 'list': universe, 'footprint': footprint }
 
-print best['list']
+print(best['list'])
 ```
 
 Network reliability
@@ -226,7 +226,7 @@ gs = GraphSet({}).including(GraphSet.connected_components([1,3,4]))
 
 # calculate the probability such that any of the subgraphs happens.
 probabilities = {(1,2): .9, (1,3): .9, (2,3): .9, (2,4): .9, (3,5): .9, (4,5): .9}
-print gs.probability(probabilities)
+print(gs.probability(probabilities))
 ```
 
 Vertex list representation of path and cycle
@@ -239,5 +239,5 @@ import networkx as nx
 E = [(1, 2), (2, 3), (3, 4)]  # set of edges, representing path
 G = nx.Graph(E)  # NetworkX graph object
 
-print list(nx.dfs_preorder_nodes(G, 1))  # [1, 2, 3, 4]
+print(list(nx.dfs_preorder_nodes(G, 1)))  # [1, 2, 3, 4]
 ```
